@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense Tracker Pro</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+
+    <div class="background"></div>
+
+    <div class="container">
+
+        <!-- ================= HEADER ================= -->
+
+        <header>
+
+            <div class="logo">
+
+                <div class="logo-circle">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                </div>
+
+                <div>
+
+                    <h1>Expense Tracker</h1>
+
+                    <p>Track • Analyze • Save</p>
+
+                </div>
+
+            </div>
+
+            <div class="profile">
+
+                <i class="fa-solid fa-user"></i>
+
+            </div>
+
+        </header>
+
+        <!-- ================= HERO ================= -->
+
+        <section class="hero glass">
+
+            <div class="hero-text">
+
+                <span class="hero-tag">
+
+                    🚀 Personal Finance Dashboard
+
+                </span>
+
+                <h1>
+
+                    Manage Every Rupee Like a Pro.
+
+                </h1>
+
+                <p>
+
+                    Record your expenses, monitor spending,
+                    visualize category-wise analytics,
+                    and keep your finances under control.
+
+                </p>
+
+            </div>
+
+            <div class="hero-image">
+
+                <i class="fa-solid fa-chart-pie"></i>
+
+            </div>
+
+        </section>
+
+        <!-- ================= BUDGET CARD ================= -->
+
+        <section class="budget-card glass">
+
+            <div>
+
+                <h2>
+
+                    Monthly Budget
+
+                </h2>
+
+                <p>
+
+                    Stay within your spending limit.
+
+                </p>
+
+            </div>
+
+            <div class="budget-input">
+
+                <input
+                    type="number"
+                    id="budgetInput"
+                    placeholder="Enter Budget">
+
+                <button id="saveBudget">
+
+                    Save
+
+                </button>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    class="progress-fill"
+                    id="progressFill">
+
+                </div>
+
+            </div>
+
+            <div class="budget-info">
+
+                <span id="spentBudget">
+
+                    ₹0 Spent
+
+                </span>
+
+                <span id="remainingBudget">
+
+                    ₹0 Remaining
+
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- ================= ADD EXPENSE ================= -->
+
+        <section class="glass add-card">
+
+            <div class="section-title">
+
+                <h2>
+
+                    <i class="fa-solid fa-circle-plus"></i>
+
+                    Add New Expense
+
+                </h2>
+
+            </div>
+
+            <form id="expenseForm">
+
+                <div class="form-grid">
+
+                    <div class="input-box">
+
+                        <label>Description</label>
+
+                        <input
+                            type="text"
+                            id="description"
+                            placeholder="Example : Pizza">
+
+                    </div>
+
+                    <div class="input-box">
+
+                        <label>Amount</label>
+
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="₹ Amount">
+
+                    </div>
+
+                    <div class="input-box">
+
+                        <label>Category</label>
+
+                        <select id="category">
+
+                            <option>Food</option>
+
+                            <option>Travel</option>
+
+                            <option>Shopping</option>
+
+                            <option>Bills</option>
+
+                            <option>Entertainment</option>
+
+                            <option>Health</option>
+
+                            <option>Education</option>
+
+                            <option>Others</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="input-box">
+
+                        <label>Date</label>
+
+                        <input
+                            type="date"
+                            id="date">
+
+                    </div>
+
+                </div>
+
+                <button class="add-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Expense
+
+                </button>
+
+            </form>
+
+        </section>
+                <!-- ================= SUMMARY ================= -->
+
+        <section class="summary">
+
+            <!-- Total Spent -->
+
+            <div class="glass summary-card">
+
+                <div class="summary-icon blue">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>Total Spent</h4>
+
+                    <h2 id="totalSpent">
+
+                        ₹0
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <!-- Highest Category -->
+
+            <div class="glass summary-card">
+
+                <div class="summary-icon orange">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>Highest Category</h4>
+
+                    <h2 id="highestCategory">
+
+                        -
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <!-- This Month -->
+
+            <div class="glass summary-card">
+
+                <div class="summary-icon green">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>This Month</h4>
+
+                    <h2 id="monthTotal">
+
+                        ₹0
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <!-- Total Transactions -->
+
+            <div class="glass summary-card">
+
+                <div class="summary-icon purple">
+
+                    <i class="fa-solid fa-receipt"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>Transactions</h4>
+
+                    <h2 id="transactionCount">
+
+                        0
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= TOOLBAR ================= -->
+
+        <section class="glass toolbar">
+
+            <input
+
+                type="text"
+
+                id="searchInput"
+
+                placeholder="🔍 Search Expense">
+
+            <select id="filterCategory">
+
+                <option value="All">
+
+                    All Categories
+
+                </option>
+
+                <option value="Food">
+
+                    Food
+
+                </option>
+
+                <option value="Travel">
+
+                    Travel
+
+                </option>
+
+                <option value="Shopping">
+
+                    Shopping
+
+                </option>
+
+                <option value="Bills">
+
+                    Bills
+
+                </option>
+
+                <option value="Entertainment">
+
+                    Entertainment
+
+                </option>
+
+                <option value="Health">
+
+                    Health
+
+                </option>
+
+                <option value="Education">
+
+                    Education
+
+                </option>
+
+                <option value="Others">
+
+                    Others
+
+                </option>
+
+            </select>
+
+            <select id="sortExpenses">
+
+                <option value="newest">
+
+                    Newest First
+
+                </option>
+
+                <option value="oldest">
+
+                    Oldest First
+
+                </option>
+
+                <option value="highest">
+
+                    Highest Amount
+
+                </option>
+
+                <option value="lowest">
+
+                    Lowest Amount
+
+                </option>
+
+            </select>
+
+            <button id="exportBtn">
+
+                <i class="fa-solid fa-file-export"></i>
+
+                Export CSV
+
+            </button>
+
+        </section>
+
+
+
+        <!-- ================= ANALYTICS ================= -->
+
+        <section class="glass chart-section">
+
+            <div class="section-title">
+
+                <h2>
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                    Spending Analytics
+
+                </h2>
+
+            </div>
+
+            <div id="chartContainer">
+
+                <!-- Chart generated by JavaScript -->
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= RECENT EXPENSES ================= -->
+
+        <section class="glass expense-section">
+
+            <div class="expense-header">
+
+                <h2>
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                    Recent Expenses
+
+                </h2>
+
+            </div>
+
+            <div id="expenseList">
+
+                <div class="empty-state">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                    <h3>
+
+                        No Expenses Yet
+
+                    </h3>
+
+                    <p>
+
+                        Start by adding your first expense.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= TOAST ================= -->
+
+        <div id="toast">
+
+            Expense Added Successfully
+
+        </div>
+
+
+
+    </div>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
